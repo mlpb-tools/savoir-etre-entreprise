@@ -1,1129 +1,280 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LS4YOU – Image de soi / Image publique en entreprise</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --red: #C62828;
-    --yellow: #FFD54F;
-    --turquoise: #00ACC1;
-    --mint: #66BB6A;
-    --orange: #FF8F00;
-    --pink: #EC407A;
-    --purple: #7B1FA2;
-    --dark: #1A1A1A;
-    --light: #FAFAFA;
-    --border: 3px solid #1A1A1A;
-    --shadow: 4px 4px 0px #1A1A1A;
-    --shadow-lg: 6px 6px 0px #1A1A1A;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Montserrat', sans-serif;
-    background: #F5F0EA;
-    color: var(--dark);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  /* PAGE SYSTEM */
-  .page {
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0 auto 20px;
-    background: white;
-    padding: 18mm 16mm;
-    position: relative;
-    overflow: hidden;
-  }
-
-  @media screen {
-    .page { box-shadow: 0 4px 30px rgba(0,0,0,0.15); }
-  }
-
-  @media print {
-    body { background: white; }
-    .page { margin: 0; box-shadow: none; page-break-after: always; }
-    .no-print { display: none !important; }
-  }
-
-  /* TYPOGRAPHY */
-  h1, h2, h3, .label {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-  }
-
-  /* HEADER BANNER */
-  .page-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .header-badge {
-    background: var(--turquoise);
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 900;
-    font-size: 11px;
-    padding: 3px 10px;
-    border: 2px solid var(--dark);
-    box-shadow: 2px 2px 0 var(--dark);
-    letter-spacing: 1px;
-  }
-  .header-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: 11px;
-    color: var(--turquoise);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-  .puzzle-icon {
-    width: 28px;
-    height: 28px;
-    margin-left: auto;
-    opacity: 0.8;
-  }
-
-  /* PAGE 1 – FICHE EXERCICE */
-  .main-title {
-    font-size: 32px;
-    line-height: 1.1;
-    color: var(--red);
-    margin-bottom: 4px;
-  }
-  .main-subtitle {
-    font-size: 14px;
-    color: #555;
-    font-weight: 500;
-    margin-bottom: 16px;
-    font-style: italic;
-  }
-
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .info-box {
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px 12px;
-    background: white;
-  }
-  .info-box .box-label {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--red);
-    margin-bottom: 6px;
-  }
-  .info-box .box-content {
-    font-size: 12px;
-    line-height: 1.6;
-  }
-  .info-box.full { grid-column: 1 / -1; }
-
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 4px;
-  }
-  .tag {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 10px;
-    padding: 3px 8px;
-    border: 2px solid var(--dark);
-    box-shadow: 2px 2px 0 var(--dark);
-  }
-  .tag.red { background: var(--red); color: white; }
-  .tag.yellow { background: var(--yellow); color: var(--dark); }
-  .tag.turquoise { background: var(--turquoise); color: white; }
-  .tag.mint { background: var(--mint); color: white; }
-  .tag.orange { background: var(--orange); color: white; }
-  .tag.pink { background: var(--pink); color: white; }
-
-  /* TWO-COL LAYOUT */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  /* COLORED SECTION BLOCKS */
-  .section-block {
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px 12px;
-    margin-bottom: 10px;
-  }
-  .section-block.yellow-bg { background: #FFF9E3; border-left: 6px solid var(--yellow); }
-  .section-block.red-bg { background: #FFEBEE; border-left: 6px solid var(--red); }
-  .section-block.turquoise-bg { background: #E0F7FA; border-left: 6px solid var(--turquoise); }
-  .section-block.mint-bg { background: #E8F5E9; border-left: 6px solid var(--mint); }
-  .section-block.orange-bg { background: #FFF3E0; border-left: 6px solid var(--orange); }
-  .section-block.pink-bg { background: #FCE4EC; border-left: 6px solid var(--pink); }
-
-  .section-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-  }
-
-  ul.check-list { list-style: none; padding: 0; }
-  ul.check-list li {
-    padding-left: 16px;
-    position: relative;
-    margin-bottom: 4px;
-    font-size: 12px;
-  }
-  ul.check-list li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    font-weight: 900;
-    color: var(--mint);
-  }
-  ul.check-list li.cross::before { content: '✗'; color: var(--red); }
-
-  /* STEP BLOCKS */
-  .step-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .step-num {
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    border: 3px solid var(--dark);
-    box-shadow: 2px 2px 0 var(--dark);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 900;
-    font-size: 14px;
-    color: white;
-    flex-shrink: 0;
-  }
-  .step-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: 13px;
-  }
-  .step-duration {
-    margin-left: auto;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 10px;
-    background: var(--yellow);
-    border: 2px solid var(--dark);
-    padding: 2px 6px;
-    white-space: nowrap;
-  }
-
-  .competence-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-  }
-  .comp-pill {
-    border: 2px solid var(--dark);
-    box-shadow: 2px 2px 0 var(--dark);
-    padding: 5px 6px;
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 9px;
-    line-height: 1.3;
-  }
-
-  /* PAGE NUMBERS */
-  .page-num {
-    position: absolute;
-    bottom: 10mm;
-    right: 16mm;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 900;
-    font-size: 22px;
-    color: #E0E0E0;
-  }
-
-  /* ACTIVITY CARDS */
-  .activity-title-bar {
-    background: var(--dark);
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 900;
-    font-size: 15px;
-    padding: 8px 14px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .activity-emoji { font-size: 20px; }
-
-  /* CARD GRID for sorting activities */
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 8px 0;
-  }
-  .behavior-card {
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 8px;
-    font-size: 11px;
-    font-weight: 600;
-    text-align: center;
-    line-height: 1.3;
-    background: #FFFDE7;
-    cursor: default;
-  }
-  .behavior-card .card-emoji { font-size: 18px; display: block; margin-bottom: 3px; }
-
-  /* SCENARIO BOXES */
-  .scenario-box {
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    position: relative;
-  }
-  .scenario-label {
-    position: absolute;
-    top: -10px;
-    left: 10px;
-    background: var(--orange);
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: 10px;
-    padding: 2px 8px;
-    border: 2px solid var(--dark);
-  }
-  .speech-bubble {
-    background: #F3F3F3;
-    border: 2px solid var(--dark);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 11px;
-    font-style: italic;
-    margin: 8px 0;
-    position: relative;
-  }
-  .speech-bubble::before {
-    content: '💬';
-    position: absolute;
-    top: -12px;
-    left: 8px;
-    font-size: 14px;
-  }
-
-  /* CHECKLIST INTERACTIVE */
-  .check-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    border: 2px solid var(--dark);
-    box-shadow: 2px 2px 0 var(--dark);
-    padding: 6px 10px;
-    margin-bottom: 6px;
-    background: white;
-  }
-  .check-box {
-    width: 18px; height: 18px;
-    border: 2px solid var(--dark);
-    flex-shrink: 0;
-    margin-top: 1px;
-    display: inline-block;
-  }
-  .check-text { font-size: 11px; font-weight: 500; line-height: 1.4; }
-
-  /* THERMOMETRE */
-  .thermo-row {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    margin-bottom: 6px;
-    font-size: 11px;
-  }
-  .thermo-label { width: 120px; font-weight: 600; flex-shrink: 0; }
-  .thermo-scale {
-    display: flex;
-    gap: 3px;
-    flex: 1;
-  }
-  .thermo-dot {
-    width: 22px; height: 22px;
-    border: 2px solid var(--dark);
-    border-radius: 50%;
-    background: #eee;
-  }
-
-  /* TIPS BOX */
-  .tips-box {
-    background: var(--dark);
-    color: white;
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px 12px;
-    margin-top: 10px;
-  }
-  .tips-box .tips-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: 11px;
-    color: var(--yellow);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .tips-box p { font-size: 11px; line-height: 1.5; opacity: 0.9; }
-
-  .materials-box {
-    background: #F8F8F8;
-    border: var(--border);
-    padding: 8px 12px;
-    margin-top: 8px;
-  }
-  .materials-box .mat-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 10px;
-    color: var(--purple);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  .materials-box p { font-size: 11px; }
-
-  /* DECOR ELEMENTS */
-  .decor-dot {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.08;
-    z-index: 0;
-  }
-
-  /* STARS/EMOJI ROW */
-  .emoji-row {
-    display: flex;
-    gap: 6px;
-    font-size: 18px;
-    margin: 6px 0;
-  }
-
-  /* COLUMN IN STEP */
-  .step-cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
-  }
-
-  .mini-card {
-    border: 2px solid var(--dark);
-    box-shadow: 2px 2px 0 var(--dark);
-    padding: 8px;
-    font-size: 11px;
-    background: white;
-  }
-  .mini-card .mc-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 10px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .divider {
-    border: none;
-    border-top: 3px solid var(--dark);
-    margin: 12px 0;
-  }
-
-  .highlight-box {
-    border: 3px solid var(--red);
-    box-shadow: 4px 4px 0 var(--red);
-    padding: 8px 12px;
-    background: #FFEBEE;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 12px;
-    text-align: center;
-    margin: 8px 0;
-  }
-
-  .note-area {
-    border: 2px dashed #999;
-    padding: 8px;
-    min-height: 40px;
-    background: #FAFAFA;
-    font-size: 10px;
-    color: #aaa;
-    font-style: italic;
-  }
-
-  /* PRINT NAV */
-  .nav-bar {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    display: flex;
-    gap: 8px;
-    z-index: 100;
-  }
-  .nav-btn {
-    background: var(--dark);
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-  .nav-btn:hover { background: var(--red); }
-
-  /* ACTIVITY COLOR THEMES */
-  .act1 .step-num { background: var(--turquoise); }
-  .act2 .step-num { background: var(--orange); }
-  .act3 .step-num { background: var(--mint); }
-  .act4 .step-num { background: var(--red); }
-
-  /* VS SPLIT */
-  .vs-container {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 8px;
-    align-items: center;
-    margin: 10px 0;
-  }
-  .vs-badge {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 900;
-    font-size: 18px;
-    background: var(--dark);
-    color: var(--yellow);
-    width: 36px; height: 36px;
-    display: flex; align-items: center; justify-content: center;
-    border: 3px solid var(--dark);
-    box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
-  }
-  .vs-col {
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px;
-    min-height: 80px;
-    font-size: 11px;
-  }
-  .vs-col .vs-col-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: 11px;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .vs-col.soi { background: #E3F2FD; border-color: var(--turquoise); }
-  .vs-col.public { background: #FFF3E0; border-color: var(--orange); }
-
-  /* PORTRAIT ZONES */
-  .portrait-zone {
-    border: 2px dashed var(--dark);
-    width: 55px; height: 65px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 28px;
-    background: #F9F9F9;
-    margin: 0 auto 6px;
-  }
-
-  /* AXLE RATING */
-  .rating-row {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 5px;
-  }
-  .rating-label { font-size: 10px; font-weight: 600; width: 100px; flex-shrink: 0; }
-  .stars { font-size: 14px; letter-spacing: 1px; }
-
-  /* ZONES of RISK */
-  .risk-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 6px;
-    font-size: 11px;
-  }
-  .risk-icon {
-    font-size: 18px;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord Animateur - LS4YOU</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- React & ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  
+  <!-- Babel pour compiler le JSX dans le navigateur -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body>
-
-<!-- ============================================================ -->
-<!-- PAGE 1 – FICHE EXERCICE PRINCIPALE -->
-<!-- ============================================================ -->
-<div class="page">
-  <div class="decor-dot" style="width:150px;height:150px;background:var(--red);top:-60px;right:-40px;"></div>
-  <div class="decor-dot" style="width:80px;height:80px;background:var(--yellow);bottom:40px;left:-30px;"></div>
-
-  <div class="page-header">
-    <div class="header-badge">i</div>
-    <span class="header-title">EXERCICE LS4YOU</span>
-    <svg class="puzzle-icon" viewBox="0 0 40 40" fill="none">
-      <path d="M16 8h8v4a4 4 0 010 8v4h-8v-4a4 4 0 010-8V8z" fill="#00ACC1" stroke="#1A1A1A" stroke-width="2"/>
-      <path d="M8 16v8h4a4 4 0 010 8H8v-8" fill="#FFD54F" stroke="#1A1A1A" stroke-width="2"/>
-    </svg>
-  </div>
-
-  <h1 class="main-title">Mon image<br>en entreprise 🏢</h1>
-  <p class="main-subtitle">Prépare-toi à faire bonne impression lors de ton enquête professionnelle !</p>
-
-  <div class="info-grid">
-    <div class="info-box">
-      <div class="box-label">Description</div>
-      <div class="box-content">
-        Un atelier actif pour explorer ce que les employeurs perçoivent de toi lors d'une visite en entreprise. 
-        Tu vas découvrir les <strong>codes du monde professionnel</strong>, comprendre les décalages entre qui tu es et comment tu apparais, et construire ta propre posture de stagiaire.
-      </div>
-    </div>
-    <div class="info-box">
-      <div class="box-label">Format &amp; durée</div>
-      <div class="box-content">
-        <div class="tag-row">
-          <span class="tag turquoise">⏱ 1h30</span>
-          <span class="tag yellow">👥 Groupe (4–12)</span>
-          <span class="tag mint">🏫 Présentiel</span>
-        </div>
-        <br>
-        <strong>Structure :</strong><br>
-        4 activités progressives + bilan
-      </div>
-    </div>
-  </div>
-
-  <div class="info-box" style="margin-bottom:10px;">
-    <div class="box-label">Compétences Life Skills développées</div>
-    <div class="competence-grid">
-      <div class="comp-pill" style="background:#E3F2FD;">🧠 Connaissance de soi</div>
-      <div class="comp-pill" style="background:#FFF3E0;">🤝 Communication</div>
-      <div class="comp-pill" style="background:#E8F5E9;">⚡ Adaptabilité</div>
-      <div class="comp-pill" style="background:#FCE4EC;">🎯 Auto-marketing</div>
-    </div>
-  </div>
-
-  <div class="two-col">
-    <div class="section-block red-bg">
-      <div class="section-title" style="color:var(--red)">🎯 Objectifs</div>
-      <ul class="check-list">
-        <li>Comprendre ce qu'est le savoir-être professionnel</li>
-        <li>Identifier les codes implicites en entreprise</li>
-        <li>Reconnaître ses propres comportements à ajuster</li>
-        <li>Préparer concrètement l'enquête professionnelle</li>
-        <li>Construire un kit personnel de bonne posture</li>
-      </ul>
-    </div>
-    <div class="section-block mint-bg">
-      <div class="section-title" style="color:#388E3C">✅ Résultats attendus</div>
-      <ul class="check-list">
-        <li>Je sais ce qu'un employeur observe lors d'une visite</li>
-        <li>Je connais les 4 codes clés du monde pro</li>
-        <li>J'ai identifié mes points forts et mes risques</li>
-        <li>J'ai un plan d'action concret pour mon enquête</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="section-block orange-bg">
-    <div class="section-title" style="color:var(--orange)">📋 Structure de l'atelier (4 activités)</div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px;">
-      <div style="border:2px solid var(--dark);padding:6px;text-align:center;background:white;box-shadow:2px 2px 0 var(--dark);">
-        <div style="font-size:16px;margin-bottom:3px;">🎯</div>
-        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:9px;">ACTIVITÉ 1<br><span style="color:var(--turquoise)">10 min</span></div>
-        <div style="font-size:10px;margin-top:2px;">Pile ou Face ?<br>Vrai/Faux pro</div>
-      </div>
-      <div style="border:2px solid var(--dark);padding:6px;text-align:center;background:white;box-shadow:2px 2px 0 var(--dark);">
-        <div style="font-size:16px;margin-bottom:3px;">🃏</div>
-        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:9px;">ACTIVITÉ 2<br><span style="color:var(--orange)">25 min</span></div>
-        <div style="font-size:10px;margin-top:2px;">Le tri des comportements</div>
-      </div>
-      <div style="border:2px solid var(--dark);padding:6px;text-align:center;background:white;box-shadow:2px 2px 0 var(--dark);">
-        <div style="font-size:16px;margin-bottom:3px;">🎭</div>
-        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:9px;">ACTIVITÉ 3<br><span style="color:var(--mint)">30 min</span></div>
-        <div style="font-size:10px;margin-top:2px;">Scénarios : que ferais-tu ?</div>
-      </div>
-      <div style="border:2px solid var(--dark);padding:6px;text-align:center;background:white;box-shadow:2px 2px 0 var(--dark);">
-        <div style="font-size:16px;margin-bottom:3px;">🗂️</div>
-        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:9px;">ACTIVITÉ 4<br><span style="color:var(--red)">25 min</span></div>
-        <div style="font-size:10px;margin-top:2px;">Mon kit de bonne posture</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="tips-box">
-    <div class="tips-title">💡 Pour les facilitateurs</div>
-    <p>Cet atelier se déroule <em>avant</em> les enquêtes professionnelles collectives. Il ancre les jeunes dans une posture de visiteur actif, curieux et respectueux. Insistez sur le fait qu'il ne s'agit pas de "jouer un rôle" mais de comprendre les codes implicites pour se sentir à l'aise. Aucun jugement de valeur : les erreurs viennent souvent d'un manque d'information, pas d'un manque de volonté.</p>
-  </div>
-
-  <div class="page-num">29</div>
-</div>
-
-<!-- ============================================================ -->
-<!-- PAGE 2 – ACTIVITÉ 1 : PILE OU FACE ? -->
-<!-- ============================================================ -->
-<div class="page act1">
-  <div class="decor-dot" style="width:100px;height:100px;background:var(--turquoise);top:-40px;left:-30px;"></div>
-
-  <div class="page-header">
-    <div class="header-badge" style="background:var(--turquoise);">i</div>
-    <span class="header-title">EXERCICE LS4YOU</span>
-  </div>
-
-  <div class="activity-title-bar" style="background:var(--turquoise);">
-    <span class="activity-emoji">🎯</span>
-    ACTIVITÉ 1 — Pile ou Face ? (10 min)
-  </div>
-
-  <div class="step-header act1">
-    <div class="step-num" style="background:var(--turquoise);">1</div>
-    <span class="step-title">Lancement : brise-glace sur les idées reçues</span>
-    <div class="step-duration">10 min • Groupe entier</div>
-  </div>
-
-  <div class="section-block turquoise-bg" style="margin-top:8px;">
-    <div class="section-title" style="color:var(--turquoise)">🎮 Comment ça marche ?</div>
-    <p style="font-size:12px;">Le facilitateur lit les affirmations une par une. Les jeunes lèvent la main <strong>VRAI 👍</strong> ou <strong>FAUX 👎</strong>. Après chaque vote, courte discussion (1 min max). L'objectif : <em>déconstruire les idées reçues sur ce que les employeurs attendent vraiment.</em></p>
-  </div>
-
-  <div class="highlight-box" style="margin-top:10px;">
-    ❓ VRAI ou FAUX — Les affirmations du monde pro
-  </div>
-
-  <!-- QUESTIONS -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-
-    <div class="scenario-box" style="background:#E0F7FA;">
-      <div class="scenario-label" style="background:var(--turquoise);">Affirmation 1</div>
-      <div style="padding-top:10px;font-size:11px;font-weight:600;">"Si je ne parle pas bien la langue, mieux vaut ne rien dire en entreprise."</div>
-      <div style="margin-top:8px;display:flex;gap:6px;">
-        <span class="tag red">👎 FAUX</span>
-      </div>
-      <div style="font-size:10px;margin-top:6px;color:#333;font-style:italic;">Un sourire, un geste, un effort : ça compte ! L'attitude prime sur la technique.</div>
-    </div>
-
-    <div class="scenario-box" style="background:#E0F7FA;">
-      <div class="scenario-label" style="background:var(--turquoise);">Affirmation 2</div>
-      <div style="padding-top:10px;font-size:11px;font-weight:600;">"Arriver 5 minutes en retard le premier jour, c'est pas grave, tout le monde le fait."</div>
-      <div style="margin-top:8px;">
-        <span class="tag red">👎 FAUX</span>
-      </div>
-      <div style="font-size:10px;margin-top:6px;color:#333;font-style:italic;">La ponctualité, c'est un message fort : "je vous respecte."</div>
-    </div>
-
-    <div class="scenario-box" style="background:#E0F7FA;">
-      <div class="scenario-label" style="background:var(--turquoise);">Affirmation 3</div>
-      <div style="padding-top:10px;font-size:11px;font-weight:600;">"L'employeur peut te remercier si tu as l'air perdu ou passif."</div>
-      <div style="margin-top:8px;">
-        <span class="tag mint">👍 VRAI</span>
-      </div>
-      <div style="font-size:10px;margin-top:6px;color:#333;font-style:italic;">Prendre des notes, poser des questions : ça montre que tu es là pour apprendre.</div>
-    </div>
-
-    <div class="scenario-box" style="background:#E0F7FA;">
-      <div class="scenario-label" style="background:var(--turquoise);">Affirmation 4</div>
-      <div style="padding-top:10px;font-size:11px;font-weight:600;">"Si quelque chose ne va pas, je dois le dire tout de suite à voix haute."</div>
-      <div style="margin-top:8px;">
-        <span class="tag red">👎 FAUX</span>
-      </div>
-      <div style="font-size:10px;margin-top:6px;color:#333;font-style:italic;">On cherche d'abord à comprendre, on en parle en privé avec le bon interlocuteur.</div>
-    </div>
-
-    <div class="scenario-box" style="background:#E0F7FA;">
-      <div class="scenario-label" style="background:var(--turquoise);">Affirmation 5</div>
-      <div style="padding-top:10px;font-size:11px;font-weight:600;">"Mon téléphone sur la table, c'est normal, tout le monde a un smartphone au travail."</div>
-      <div style="margin-top:8px;">
-        <span class="tag red">👎 FAUX</span>
-      </div>
-      <div style="font-size:10px;margin-top:6px;color:#333;font-style:italic;">Le téléphone en poche ou dans le sac, sauf si on te le demande expressément.</div>
-    </div>
-
-    <div class="scenario-box" style="background:#E0F7FA;">
-      <div class="scenario-label" style="background:var(--turquoise);">Affirmation 6</div>
-      <div style="padding-top:10px;font-size:11px;font-weight:600;">"Même si je ne comprends pas tout, hocher la tête et observer, ça peut suffire au début."</div>
-      <div style="margin-top:8px;">
-        <span class="tag mint">👍 VRAI</span>
-      </div>
-      <div style="font-size:10px;margin-top:6px;color:#333;font-style:italic;">Observer avec attention, c'est déjà apprendre. L'humilité est une force.</div>
-    </div>
-
-  </div>
-
-  <div class="tips-box" style="margin-top:10px;">
-    <div class="tips-title">💡 Pour les facilitateurs</div>
-    <p>Ne donnez pas les réponses avant que les jeunes aient voté. L'effet de surprise crée l'engagement. Validez toutes les réponses avant de corriger — l'objectif est de créer un espace sécurisé pour questionner ses propres représentations.</p>
-  </div>
-
-  <div class="page-num">30</div>
-</div>
-
-<!-- ============================================================ -->
-<!-- PAGE 3 – ACTIVITÉ 2 : TRI DES COMPORTEMENTS -->
-<!-- ============================================================ -->
-<div class="page act2">
-  <div class="decor-dot" style="width:120px;height:120px;background:var(--orange);top:-50px;right:-40px;"></div>
-
-  <div class="page-header">
-    <div class="header-badge" style="background:var(--orange);">i</div>
-    <span class="header-title">EXERCICE LS4YOU</span>
-  </div>
-
-  <div class="activity-title-bar" style="background:var(--orange);">
-    <span class="activity-emoji">🃏</span>
-    ACTIVITÉ 2 — Le grand tri des comportements (25 min)
-  </div>
-
-  <div class="section-block orange-bg">
-    <div class="section-title" style="color:var(--orange)">🎮 Comment ça marche ?</div>
-    <p style="font-size:12px;">En petits groupes de 3, les jeunes reçoivent les cartes comportements (à imprimer et découper page suivante). Ils les trient en 3 colonnes : <strong>✅ À faire</strong> / <strong>⚠️ À adapter</strong> / <strong>❌ À éviter</strong>. Puis chaque groupe présente ses choix et justifie 2 décisions.</p>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0;">
-    <div style="border:3px solid var(--mint);box-shadow:3px 3px 0 var(--mint);padding:6px;text-align:center;background:#E8F5E9;">
-      <div style="font-size:20px;">✅</div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;">À FAIRE</div>
-      <div style="font-size:10px;color:#555;margin-top:2px;">Comportements valorisés en entreprise</div>
-    </div>
-    <div style="border:3px solid var(--yellow);box-shadow:3px 3px 0 var(--yellow);padding:6px;text-align:center;background:#FFF9E3;">
-      <div style="font-size:20px;">⚠️</div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;">À ADAPTER</div>
-      <div style="font-size:10px;color:#555;margin-top:2px;">Selon le contexte ou l'entreprise</div>
-    </div>
-    <div style="border:3px solid var(--red);box-shadow:3px 3px 0 var(--red);padding:6px;text-align:center;background:#FFEBEE;">
-      <div style="font-size:20px;">❌</div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;">À ÉVITER</div>
-      <div style="font-size:10px;color:#555;margin-top:2px;">Comportements bloquants</div>
-    </div>
-  </div>
-
-  <div class="highlight-box" style="font-size:11px;border-color:var(--orange);box-shadow:4px 4px 0 var(--orange);">
-    🃏 LES 12 CARTES COMPORTEMENTS — À découper et utiliser en groupes
-  </div>
-
-  <div class="card-grid" style="margin-top:8px;">
-    <div class="behavior-card"><span class="card-emoji">👋</span>Je dis bonjour à tout le monde en arrivant</div>
-    <div class="behavior-card"><span class="card-emoji">📱</span>Je laisse mon téléphone dans ma poche</div>
-    <div class="behavior-card"><span class="card-emoji">⏰</span>J'arrive 10 min en avance le premier jour</div>
-    <div class="behavior-card"><span class="card-emoji">📓</span>Je prends des notes sur ce qu'on m'explique</div>
-    <div class="behavior-card"><span class="card-emoji">❓</span>Je pose des questions quand je ne comprends pas</div>
-    <div class="behavior-card"><span class="card-emoji">👀</span>J'observe comment les autres se comportent</div>
-    <div class="behavior-card"><span class="card-emoji">😴</span>Je fais semblant de comprendre pour éviter d'embêter</div>
-    <div class="behavior-card"><span class="card-emoji">🎧</span>J'écoute de la musique avec un seul écouteur si c'est autorisé</div>
-    <div class="behavior-card"><span class="card-emoji">🙅</span>Je refuse une tâche car "c'est pas mon boulot"</div>
-    <div class="behavior-card"><span class="card-emoji">💬</span>Je parle de mes problèmes perso avec l'employeur</div>
-    <div class="behavior-card"><span class="card-emoji">🤝</span>Je serre la main en me présentant</div>
-    <div class="behavior-card"><span class="card-emoji">🧹</span>Je range et nettoie mon espace sans qu'on me le demande</div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-    <div class="section-block yellow-bg">
-      <div class="section-title" style="color:#E65100">📊 Debriefing (5 min)</div>
-      <ul class="check-list">
-        <li>Quelles cartes ont créé le plus de désaccord ?</li>
-        <li>Qu'est-ce qui vous a surpris ?</li>
-        <li>Y a-t-il des cartes "ça dépend" ? Pourquoi ?</li>
-      </ul>
-    </div>
-    <div class="section-block mint-bg">
-      <div class="section-title" style="color:#388E3C">💡 Message clé</div>
-      <p style="font-size:11px;">Il n'existe pas de comportement "parfait". Chaque entreprise a sa culture. Ce qui compte, c'est <strong>d'observer, d'adapter et d'oser demander</strong> quand on ne sait pas.</p>
-    </div>
-  </div>
-
-  <div class="page-num">31</div>
-</div>
-
-<!-- ============================================================ -->
-<!-- PAGE 4 – ACTIVITÉ 3 : SCÉNARIOS -->
-<!-- ============================================================ -->
-<div class="page act3">
-  <div class="decor-dot" style="width:100px;height:100px;background:var(--mint);bottom:-30px;right:-30px;"></div>
-
-  <div class="page-header">
-    <div class="header-badge" style="background:var(--mint);">i</div>
-    <span class="header-title">EXERCICE LS4YOU</span>
-  </div>
-
-  <div class="activity-title-bar" style="background:var(--mint);">
-    <span class="activity-emoji">🎭</span>
-    ACTIVITÉ 3 — Scénarios : que ferais-tu ? (30 min)
-  </div>
-
-  <div class="section-block mint-bg">
-    <div class="section-title" style="color:#388E3C">🎮 Comment ça marche ?</div>
-    <p style="font-size:12px;">Le facilitateur lit un scénario. Chaque jeune (ou binôme) choisit une réaction parmi les options proposées, puis le groupe discute. Pas de bonne réponse unique — l'objectif est de <strong>réfléchir aux conséquences</strong> de chaque choix.</p>
-  </div>
-
-  <!-- SCENARIO 1 -->
-  <div class="scenario-box" style="margin-top:10px;">
-    <div class="scenario-label" style="background:var(--mint);">Scénario 1 — La première impression</div>
-    <div style="padding-top:14px;">
-      <div class="speech-bubble">"Tu arrives le matin de ton enquête professionnelle. La personne qui t'accueille te semble froide et pressée. Elle te dit juste : 'Attends là.' et repart."</div>
-      <p style="font-size:11px;font-weight:600;margin:6px 0 4px;">Que fais-tu ?</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-        <div style="border:2px solid var(--dark);padding:6px;font-size:10px;background:#FFEBEE;box-shadow:2px 2px 0 var(--dark);">
-          <strong style="color:var(--red);">A)</strong> Tu t'assieds et tu sors ton téléphone pour passer le temps.
-        </div>
-        <div style="border:2px solid var(--mint);padding:6px;font-size:10px;background:#E8F5E9;box-shadow:2px 2px 0 var(--mint);">
-          <strong style="color:var(--mint);">B ✅</strong> Tu restes debout, attentif, tu regardes autour de toi avec curiosité, tu sourires si quelqu'un passe.
-        </div>
-        <div style="border:2px solid var(--dark);padding:6px;font-size:10px;background:#FFF9E3;box-shadow:2px 2px 0 var(--dark);">
-          <strong>C)</strong> Tu demandes à une autre personne si tu peux avoir de l'eau ou aller aux toilettes.
-        </div>
-      </div>
-      <p style="font-size:10px;font-style:italic;color:#555;margin-top:6px;">💡 La "froideur" n'est pas toujours du rejet — les pro sont souvent très occupés. Être patient et attentif, c'est déjà montrer du savoir-être.</p>
-    </div>
-  </div>
-
-  <!-- SCENARIO 2 -->
-  <div class="scenario-box">
-    <div class="scenario-label" style="background:#7B1FA2;color:white;">Scénario 2 — La tâche incomprise</div>
-    <div style="padding-top:14px;">
-      <div class="speech-bubble">"On te demande de préparer une commande. Tu ne comprends pas exactement ce que tu dois faire mais tu ne veux pas passer pour quelqu'un qui ne comprend rien."</div>
-      <p style="font-size:11px;font-weight:600;margin:6px 0 4px;">Que fais-tu ?</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-        <div style="border:2px solid var(--dark);padding:6px;font-size:10px;background:#FFEBEE;box-shadow:2px 2px 0 var(--dark);">
-          <strong style="color:var(--red);">A)</strong> Tu essaies de faire quelque chose pour montrer de la bonne volonté, même si c'est faux.
-        </div>
-        <div style="border:2px solid var(--dark);padding:6px;font-size:10px;background:#FFF9E3;box-shadow:2px 2px 0 var(--dark);">
-          <strong>B)</strong> Tu attends que quelqu'un revienne t'expliquer sans rien dire.
-        </div>
-        <div style="border:2px solid var(--mint);padding:6px;font-size:10px;background:#E8F5E9;box-shadow:2px 2px 0 var(--mint);">
-          <strong style="color:var(--mint);">C ✅</strong> Tu reprends poliment la personne et tu dis : "Excuse-moi, je veux bien faire les choses correctement, peux-tu m'expliquer encore une fois ?"
-        </div>
-      </div>
-      <p style="font-size:10px;font-style:italic;color:#555;margin-top:6px;">💡 Demander, c'est apprendre. Les employeurs préfèrent quelqu'un qui demande à quelqu'un qui fait des erreurs par peur de poser des questions.</p>
-    </div>
-  </div>
-
-  <!-- SCENARIO 3 -->
-  <div class="scenario-box">
-    <div class="scenario-label" style="background:var(--orange);">Scénario 3 — Le conflit avec un collègue</div>
-    <div style="padding-top:14px;">
-      <div class="speech-bubble">"Un autre stagiaire ou un employé te fait une remarque qui te semble injuste ou agressive. Tu te sens vexé(e)."</div>
-      <p style="font-size:11px;font-weight:600;margin:6px 0 4px;">Que fais-tu ?</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-        <div style="border:2px solid var(--mint);padding:6px;font-size:10px;background:#E8F5E9;box-shadow:2px 2px 0 var(--mint);">
-          <strong style="color:var(--mint);">A ✅</strong> Tu prends du recul sur le moment, tu n'escalades pas. Plus tard, tu en parles à ton conseiller Mission Locale.
-        </div>
-        <div style="border:2px solid var(--dark);padding:6px;font-size:10px;background:#FFEBEE;box-shadow:2px 2px 0 var(--dark);">
-          <strong style="color:var(--red);">B)</strong> Tu réponds directement et tu exprimes ta colère.
-        </div>
-        <div style="border:2px solid var(--dark);padding:6px;font-size:10px;background:#FFF9E3;box-shadow:2px 2px 0 var(--dark);">
-          <strong>C)</strong> Tu gardes tout pour toi et tu ne dis rien à personne.
-        </div>
-      </div>
-      <p style="font-size:10px;font-style:italic;color:#555;margin-top:6px;">💡 La gestion des émotions en situation de tension, c'est une compétence clé. Votre conseiller est là pour vous soutenir, utilisez-le !</p>
-    </div>
-  </div>
-
-  <div class="tips-box">
-    <div class="tips-title">💡 Pour les facilitateurs</div>
-    <p>Encouragez les jeunes à raconter des situations vécues similaires. Validez les émotions avant de parler des comportements. Ces scénarios ne jugent pas — ils entraînent à réfléchir vite dans des situations réelles.</p>
-  </div>
-
-  <div class="page-num">32</div>
-</div>
-
-<!-- ============================================================ -->
-<!-- PAGE 5 – ACTIVITÉ 4 : MON KIT DE BONNE POSTURE -->
-<!-- ============================================================ -->
-<div class="page act4">
-  <div class="decor-dot" style="width:120px;height:120px;background:var(--red);top:-50px;right:-30px;"></div>
-
-  <div class="page-header">
-    <div class="header-badge" style="background:var(--red);">i</div>
-    <span class="header-title">EXERCICE LS4YOU</span>
-  </div>
-
-  <div class="activity-title-bar" style="background:var(--red);">
-    <span class="activity-emoji">🗂️</span>
-    ACTIVITÉ 4 — Mon kit de bonne posture (25 min)
-  </div>
-
-  <div class="section-block red-bg">
-    <div class="section-title" style="color:var(--red)">🎮 Comment ça marche ?</div>
-    <p style="font-size:12px;">Chaque jeune reçoit cette fiche et la remplit individuellement (10 min), puis partage en groupe (10 min). La fiche reste chez eux comme <strong>boussole personnelle</strong> pour l'enquête professionnelle.</p>
-  </div>
-
-  <hr class="divider">
-
-  <p style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;margin-bottom:10px;">MON NOM : _____________________________ &nbsp;&nbsp; DATE : ___________</p>
-
-  <!-- PARTIE 1 : MES POINTS FORTS -->
-  <div class="section-block mint-bg" style="margin-bottom:8px;">
-    <div class="section-title" style="color:#388E3C">💪 Ce que je fais déjà naturellement bien en société</div>
-    <p style="font-size:10px;margin-bottom:6px;color:#555;">(Cochez ce qui vous correspond)</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
-      <div class="check-row"><span class="check-box"></span><span class="check-text">Je dis bonjour et merci spontanément</span></div>
-      <div class="check-row"><span class="check-box"></span><span class="check-text">Je suis ponctuel(le) en général</span></div>
-      <div class="check-row"><span class="check-box"></span><span class="check-text">J'écoute avant de répondre</span></div>
-      <div class="check-row"><span class="check-box"></span><span class="check-text">Je peux travailler en équipe</span></div>
-      <div class="check-row"><span class="check-box"></span><span class="check-text">Je suis à l'aise pour poser des questions</span></div>
-      <div class="check-row"><span class="check-box"></span><span class="check-text">Je suis souriant(e) même quand c'est difficile</span></div>
-      <div class="check-row"><span class="check-box"></span><span class="check-text">Je prends des notes pour ne pas oublier</span></div>
-      <div class="check-row"><span class="check-box"></span><span class="check-text">Je m'adapte facilement aux nouvelles situations</span></div>
-    </div>
-    <p style="font-size:10px;margin-top:6px;">Autre : <span style="border-bottom:1px solid #999;display:inline-block;width:180px;">&nbsp;</span></p>
-  </div>
-
-  <!-- PARTIE 2 : MES ZONES DE VIGILANCE -->
-  <div class="section-block yellow-bg" style="margin-bottom:8px;">
-    <div class="section-title" style="color:#E65100">⚠️ Mon point à surveiller pendant l'enquête</div>
-    <p style="font-size:10px;margin-bottom:6px;color:#555;">(Choisissez-en 1 ou 2 maximum — soyez honnête avec vous-même)</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
-      <div class="risk-item"><span class="risk-icon">📱</span><span>Mon téléphone : je dois le garder en poche</span></div>
-      <div class="risk-item"><span class="risk-icon">⏰</span><span>La ponctualité : je vais mettre une alarme</span></div>
-      <div class="risk-item"><span class="risk-icon">😶</span><span>Prendre ma place : oser parler même timidement</span></div>
-      <div class="risk-item"><span class="risk-icon">💥</span><span>Gérer mes émotions si quelque chose m'énerve</span></div>
-      <div class="risk-item"><span class="risk-icon">🤷</span><span>Demander de l'aide plutôt que de rester bloqué</span></div>
-      <div class="risk-item"><span class="risk-icon">👔</span><span>Ma tenue : adaptée au contexte professionnel</span></div>
-    </div>
-    <p style="font-size:10px;margin-top:6px;">Autre : <span style="border-bottom:1px solid #999;display:inline-block;width:180px;">&nbsp;</span></p>
-  </div>
-
-  <!-- PARTIE 3 : MA PHRASE D'ACCROCHE -->
-  <div class="section-block turquoise-bg" style="margin-bottom:8px;">
-    <div class="section-title" style="color:var(--turquoise)">💬 Ma phrase de présentation (à préparer !)</div>
-    <p style="font-size:10px;color:#555;margin-bottom:6px;">En 2-3 phrases, comment tu te présentes le premier jour. Entraîne-toi à le dire à voix haute !</p>
-    <div class="note-area" style="min-height:50px;">Je m'appelle... / Je suis là pour... / Ce qui m'intéresse dans votre métier c'est...</div>
-  </div>
-
-  <!-- PARTIE 4 : MON INTENTION -->
-  <div class="section-block red-bg" style="margin-bottom:0;">
-    <div class="section-title" style="color:var(--red)">🎯 Mon intention pour cette enquête</div>
-    <p style="font-size:10px;color:#555;margin-bottom:6px;">Complète cette phrase :</p>
-    <p style="font-size:12px;font-weight:600;">"Pendant mon enquête professionnelle, je vais surtout essayer de :</p>
-    <div class="note-area" style="min-height:35px;"></div>
-    <p style="font-size:11px;margin-top:6px;">Et si c'est difficile, je pourrai compter sur : <span style="border-bottom:1px solid #999;display:inline-block;width:150px;">&nbsp;</span>"</p>
-  </div>
-
-  <div class="materials-box">
-    <div class="mat-title">🗒️ Matériels nécessaires</div>
-    <p>Stylos, impression de cette fiche pour chaque participant • En ligne : partage de photo de la fiche complétée en groupe via Padlet ou WhatsApp de groupe.</p>
-  </div>
-
-  <div class="page-num">33</div>
-</div>
-
-<!-- ============================================================ -->
-<!-- PAGE 6 – BILAN + FICHE FORMATEUR -->
-<!-- ============================================================ -->
-<div class="page">
-  <div class="decor-dot" style="width:90px;height:90px;background:var(--purple);top:-30px;left:-20px;"></div>
-
-  <div class="page-header">
-    <div class="header-badge" style="background:#7B1FA2;">i</div>
-    <span class="header-title">EXERCICE LS4YOU — BILAN &amp; OUTILS FORMATEUR</span>
-  </div>
-
-  <h2 style="font-family:'Poppins',sans-serif;font-size:18px;color:#7B1FA2;margin-bottom:12px;">🔚 Clôture de l'atelier &amp; ressources facilitateur</h2>
-
-  <!-- CLOSING RITUAL -->
-  <div class="section-block" style="background:#F3E5F5;border-left:6px solid #7B1FA2;margin-bottom:10px;">
-    <div class="section-title" style="color:#7B1FA2">🌀 Rituel de clôture — Le mot de la fin (5 min)</div>
-    <p style="font-size:12px;margin-bottom:6px;">Chaque participant dit à voix haute :</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-      <div style="border:2px solid var(--dark);padding:8px;font-size:11px;background:white;box-shadow:2px 2px 0 var(--dark);">
-        <strong style="color:#7B1FA2;">🌟 "Ce que je retiens..."</strong><br>
-        <span style="color:#777;">(1 chose apprise aujourd'hui)</span>
-      </div>
-      <div style="border:2px solid var(--dark);padding:8px;font-size:11px;background:white;box-shadow:2px 2px 0 var(--dark);">
-        <strong style="color:var(--red);">🎯 "Je vais essayer de..."</strong><br>
-        <span style="color:#777;">(1 intention concrète pour l'enquête)</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- FEEDBACK METHOD -->
-  <div class="section-block orange-bg" style="margin-bottom:10px;">
-    <div class="section-title" style="color:var(--orange)">📊 Méthode de feedback — Discussion de groupe</div>
-    <ul class="check-list">
-      <li>Qu'est-ce que vous ne saviez pas avant aujourd'hui ?</li>
-      <li>Quelque chose vous a-t-il surpris sur les attentes des employeurs ?</li>
-      <li>Quelle est la situation qui vous a semblé la plus difficile dans les scénarios ?</li>
-      <li>Les participants évaluent l'activité via un court sondage (en ligne ou sur papier).</li>
-    </ul>
-  </div>
-
-  <!-- LES 4 CODES RAPPEL -->
-  <div class="highlight-box" style="border-color:#7B1FA2;box-shadow:4px 4px 0 #7B1FA2;background:#F3E5F5;margin-bottom:10px;">
-    📌 RAPPEL — Les 4 codes essentiels à retenir (à afficher en salle)
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-    <div style="border:var(--border);box-shadow:var(--shadow);padding:8px;background:#E3F2FD;">
-      <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;color:var(--turquoise);margin-bottom:4px;">1. 🧠 Le Savoir-Être prime</div>
-      <p style="font-size:10px;">L'attitude, la politesse et l'envie d'apprendre comptent plus que les compétences techniques. L'entreprise peut te former, pas te donner envie.</p>
-    </div>
-    <div style="border:var(--border);box-shadow:var(--shadow);padding:8px;background:#E8F5E9;">
-      <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;color:var(--mint);margin-bottom:4px;">2. 🎓 Comprendre ta place</div>
-      <p style="font-size:10px;">Tu es là pour observer et apprendre, pas pour remplacer. Accepter les retours sans les prendre personnellement, c'est une force.</p>
-    </div>
-    <div style="border:var(--border);box-shadow:var(--shadow);padding:8px;background:#FFF3E0;">
-      <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;color:var(--orange);margin-bottom:4px;">3. 💬 La communication</div>
-      <p style="font-size:10px;">Oser dire bonjour, poser des questions, utiliser les gestes si la langue est une barrière. La communication, c'est 80% d'attitude, 20% de mots.</p>
-    </div>
-    <div style="border:var(--border);box-shadow:var(--shadow);padding:8px;background:#FFEBEE;">
-      <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;color:var(--red);margin-bottom:4px;">4. ⚠️ Gérer les problèmes</div>
-      <p style="font-size:10px;">Si ça ne va pas, on en parle d'abord avec ton conseiller. L'entreprise a des limites, mais elle cherche d'abord le dialogue avant d'agir.</p>
-    </div>
-  </div>
-
-  <!-- NOTES FORMATEUR -->
-  <div class="tips-box" style="margin-bottom:8px;">
-    <div class="tips-title">📝 Notes &amp; observations (usage formateur)</div>
-    <p>Points forts observés dans le groupe : <br><br><br>
-    Comportements à travailler en suivi individuel : <br><br><br>
-    Jeunes à accompagner davantage avant l'enquête : <br><br></p>
-  </div>
-
-  <div class="materials-box">
-    <div class="mat-title">🗒️ Matériels complets pour l'atelier</div>
-    <p><strong>Présentiel :</strong> Cartes comportements imprimées et découpées (activité 2) • Fiches "Mon kit" par participant • Tableau blanc ou paperboard pour noter • Post-it de 3 couleurs<br>
-    <strong>En ligne :</strong> Padlet pour partager les kits • Mentimeter ou Wooclap pour le vote Vrai/Faux • Google Forms pour le feedback final</p>
-  </div>
-
-  <div class="page-num">34</div>
-</div>
-
-<!-- NAV -->
-<div class="nav-bar no-print">
-  <button class="nav-btn" onclick="window.print()">🖨️ Imprimer</button>
-</div>
-
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // --- Icônes (remplacement de lucide-react pour la version standalone) ---
+    const MapIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>);
+    const UserCheckIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>);
+    const FilePenLineIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/></svg>);
+    const MicIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>);
+    const CheckCircle2Icon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>);
+    const CircleIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/></svg>);
+    const ArrowRightIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>);
+    const TargetIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>);
+
+    // --- Composant Logo Miniature LS4YOU ---
+    const LS4YOULogo = ({ className = "" }) => (
+      <span className={`inline-flex items-center justify-center bg-[#a3195b] text-white font-akrobat text-[11px] uppercase font-bold px-2 py-0.5 rounded shadow-sm tracking-wider align-middle ${className}`}>
+        LS4YOU
+      </span>
+    );
+
+    // --- Données des modules fusionnées (Points 2 et 3 combinés) ---
+    const modules = [
+      {
+        id: 1,
+        phase: "PHASE 1 : PRÉPARATION / IMMERSION",
+        title: "Trouve ta place",
+        subtitle: "Exploration du territoire",
+        presentation: "Cartographie des lieux et identification du réseau de soutien local.",
+        objectifs: "Prendre conscience de son ancrage local et repérer les personnes-ressources.",
+        link: "https://mlpb-tools.github.io/trouve-ta-place/",
+        icon: MapIcon,
+        time: "1h30",
+        colorTheme: {
+          text: "text-[#2897d5]",
+          bg: "bg-[#2897d5]",
+          border: "border-[#2897d5]",
+          lightBg: "bg-[#2897d5]/10",
+          hoverBg: "hover:bg-[#1e7eb6]"
+        }
+      },
+      {
+        id: 2,
+        phase: "PHASE 1 : PRÉPARATION / IMMERSION",
+        title: "Image de soi & Savoir-être",
+        hasLS4YOUTitle: true,
+        subtitle: "Préparation aux enquêtes",
+        presentation: "Comparaison de l'image de soi, perception des autres et découverte des attentes employeurs.",
+        objectifs: "Identifier ses forces, s'approprier les codes de l'entreprise et ajuster sa posture professionnelle.",
+        link: "https://mlpb-tools.github.io/prepa-visites/",
+        icon: UserCheckIcon,
+        time: "2h00",
+        colorTheme: {
+          text: "text-[#2897d5]",
+          bg: "bg-[#2897d5]",
+          border: "border-[#2897d5]",
+          lightBg: "bg-[#2897d5]/10",
+          hoverBg: "hover:bg-[#1e7eb6]"
+        }
+      },
+      {
+        id: 3,
+        phase: "PHASE 2 : RESTITUTION ET OUTILS",
+        title: "Créer le support final",
+        subtitle: "Création du support de restitution / Zine",
+        hasLS4YOUSubtitle: true,
+        presentation: "Assemblage des données et co-construction du livrable avec rôles répartis.",
+        objectifs: "Synthétiser l'information et collaborer sur un outil numérique.",
+        link: "https://mlpb-tools.github.io/prepa-restitution-1/",
+        icon: FilePenLineIcon,
+        time: "2h00",
+        colorTheme: {
+          text: "text-[#95c11f]",
+          bg: "bg-[#95c11f]",
+          border: "border-[#95c11f]",
+          lightBg: "bg-[#95c11f]/10",
+          hoverBg: "hover:bg-[#7a9e18]"
+        }
+      },
+      {
+        id: 4,
+        phase: "PHASE 2 : RESTITUTION ET OUTILS",
+        title: "Préparer la restitution",
+        subtitle: "Entraînement à la prise de parole",
+        presentation: "Entraînement à la présentation du projet devant un public.",
+        objectifs: "Structurer son message et gagner en aisance à l'oral.",
+        link: "https://mlpb-tools.github.io/prepa-restitution-2/",
+        icon: MicIcon,
+        time: "2h30",
+        colorTheme: {
+          text: "text-[#95c11f]",
+          bg: "bg-[#95c11f]",
+          border: "border-[#95c11f]",
+          lightBg: "bg-[#95c11f]/10",
+          hoverBg: "hover:bg-[#7a9e18]"
+        }
+      }
+    ];
+
+    function DashboardAnimateur() {
+      const [completed, setCompleted] = useState([]);
+
+      const toggleComplete = (id) => {
+        setCompleted(prev => 
+          prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+        );
+      };
+
+      const progress = Math.round((completed.length / modules.length) * 100);
+
+      return (
+        <>
+          <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@800&family=Mulish:wght@400;700&display=swap');
+            .font-politica { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; letter-spacing: 0.5px; }
+            .font-muli { font-family: 'Mulish', sans-serif; }
+            .font-akrobat { font-family: 'Barlow', sans-serif; font-weight: 800; letter-spacing: 0.5px; }
+          `}</style>
+
+          <div className="min-h-screen bg-[#f8f9fa] font-muli text-slate-800 p-4 md:p-8">
+            <div className="max-w-6xl mx-auto space-y-6">
+              
+              {/* HEADER */}
+              <header className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-10 flex flex-col md:flex-row gap-6 items-center justify-between">
+                <div className="space-y-4 flex-1">
+                  <img 
+                    src="https://static.wixstatic.com/media/dd5dab_47743b1c86024865ba19e623a3db327f~mv2.avif/v1/fill/w_313,h_84,al_c,lg_1,q_80,enc_avif,quality_auto/dd5dab_47743b1c86024865ba19e623a3db327f~mv2.avif" 
+                    alt="Logo MLPB" 
+                    className="h-16 object-contain"
+                    onError={(e) => e.target.style.display = 'none'}
+                  />
+                  
+                  <div className="inline-block px-4 py-1.5 bg-[#f39200]/10 text-[#f39200] font-akrobat text-sm rounded-full uppercase mt-2">
+                    <LS4YOULogo className="mr-2 -translate-y-0.5" /> 
+                    AXE 2 : VALORISATION DE SOI
+                  </div>
+                  <h1 className="text-4xl md:text-5xl font-politica text-slate-900 uppercase leading-none">
+                    Parcours les Territoires <br/>
+                    <span className="text-[#f39200]">À la croisée des chemins</span>
+                  </h1>
+                  <p className="text-slate-600 text-lg font-muli">
+                    Parcours en 4 étapes : de l'exploration locale à la restitution des compétences.
+                  </p>
+                </div>
+                
+                {/* Jauge */}
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 w-full md:w-64 text-center shrink-0 shadow-sm">
+                  <div className="font-politica text-slate-400 text-lg uppercase tracking-wide mb-1">Progression</div>
+                  <div className="font-akrobat text-5xl text-[#f39200] mb-3">{progress}%</div>
+                  <div className="w-full bg-slate-100 rounded-full h-3 mb-2">
+                    <div className="bg-[#f39200] h-3 rounded-full transition-all duration-500 ease-out" style={{ width: `${progress}%` }}></div>
+                  </div>
+                </div>
+              </header>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                {/* Colonne gauche */}
+                <div className="lg:col-span-1">
+                  <div className="bg-white rounded-3xl p-6 border border-[#f39200]/30 shadow-sm relative overflow-hidden h-full">
+                    <div className="absolute top-0 left-0 w-1 h-full bg-[#f39200]"></div>
+                    <h2 className="flex items-center gap-2 text-2xl font-politica text-slate-900 uppercase mb-5">
+                      <TargetIcon className="w-6 h-6 text-[#f39200]" />
+                      La Démarche
+                    </h2>
+                    <ul className="space-y-4 font-muli">
+                      <li className="flex items-start gap-3">
+                        <CheckCircle2Icon className="w-5 h-5 text-[#f39200] shrink-0 mt-0.5" />
+                        <span className="text-sm"><strong>Clé en main :</strong> Liens interactifs prêts à l'emploi.</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <CheckCircle2Icon className="w-5 h-5 text-[#f39200] shrink-0 mt-0.5" />
+                        <span className="text-sm"><strong>Pédagogie Active :</strong> Production concrète par les participants.</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <CheckCircle2Icon className="w-5 h-5 text-[#f39200] shrink-0 mt-0.5" />
+                        <span className="text-sm"><strong>Preuve de compétence :</strong> Création d'un support valorisable.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Colonne droite (Modules) */}
+                <div className="lg:col-span-2 space-y-4">
+                  {modules.map((mod, index) => {
+                    const isDone = completed.includes(mod.id);
+                    const IconComponent = mod.icon;
+                    
+                    return (
+                      <div key={mod.id} className={`relative overflow-hidden transition-all duration-300 rounded-3xl border border-slate-200 ${isDone ? 'bg-slate-50 opacity-80' : 'bg-white shadow-sm hover:shadow-md'}`}>
+                        <div className={`absolute top-0 left-0 w-2 h-full ${isDone ? 'bg-slate-300' : mod.colorTheme.bg}`}></div>
+                        
+                        <div className="p-5 md:p-6 pl-8 md:pl-10 flex flex-col sm:flex-row gap-5 items-start">
+                          
+                          <button onClick={() => toggleComplete(mod.id)} className="mt-1 shrink-0 cursor-pointer relative z-10">
+                            {isDone ? <CheckCircle2Icon className="w-8 h-8 text-emerald-500" /> : <CircleIcon className="w-8 h-8 text-slate-300 hover:text-slate-400" />}
+                          </button>
+
+                          <div className="flex-1 space-y-3">
+                            <div className="flex flex-col gap-1">
+                              <span className={`font-akrobat text-sm uppercase tracking-wider ${isDone ? 'text-slate-400' : mod.colorTheme.text}`}>
+                                {mod.phase}
+                              </span>
+                              <h3 className={`font-politica text-3xl uppercase leading-none ${isDone ? 'text-slate-400 line-through decoration-1' : 'text-slate-900'}`}>
+                                {index + 1}. {mod.title}
+                                {mod.hasLS4YOUTitle && <LS4YOULogo className="ml-3 -translate-y-1" />}
+                              </h3>
+                            </div>
+                            
+                            <div>
+                              <p className="font-muli font-bold text-slate-700 text-lg">
+                                {mod.subtitle}
+                                {mod.hasLS4YOUSubtitle && <LS4YOULogo className="ml-3 -translate-y-0.5" />}
+                              </p>
+                              <p className="font-muli text-slate-600 text-sm mt-1">
+                                <strong className="text-slate-800">L'activité :</strong> {mod.presentation}
+                              </p>
+                            </div>
+                            
+                            <div className="border-t border-slate-100 pt-3 mt-1 flex flex-col sm:flex-row sm:items-center gap-3">
+                              <div className="shrink-0 w-16">
+                                <span className="font-akrobat text-xs text-slate-400 uppercase block">Durée</span>
+                                <span className={`font-akrobat text-xl ${isDone ? 'text-slate-500' : mod.colorTheme.text}`}>{mod.time}</span>
+                              </div>
+                              <div className={`flex-1 rounded-xl p-3 text-sm font-muli ${isDone ? 'bg-slate-100 text-slate-500' : mod.colorTheme.lightBg + ' text-slate-800'}`}>
+                                <strong className={`block mb-0.5 ${isDone ? 'text-slate-600' : mod.colorTheme.text}`}>Objectifs pédagogiques :</strong>
+                                {mod.objectifs}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="w-full sm:w-auto shrink-0 sm:self-stretch flex items-center mt-3 sm:mt-0">
+                            <a 
+                              href={mod.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`relative z-50 flex items-center justify-center gap-2 px-6 py-4 rounded-2xl font-akrobat text-xl uppercase tracking-wider transition-colors w-full sm:w-auto cursor-pointer ${isDone ? 'bg-slate-200 text-slate-500 hover:bg-slate-300' : `${mod.colorTheme.bg} text-white ${mod.colorTheme.hoverBg} shadow-sm hover:shadow-md`}`}
+                            >
+                              Lancer
+                              <ArrowRightIcon className="w-5 h-5" />
+                            </a>
+                          </div>
+                          
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<DashboardAnimateur />);
+  </script>
 </body>
 </html>
